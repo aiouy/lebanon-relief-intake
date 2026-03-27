@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Lebanon Relief Intake</title>
+    <meta
+      name="description"
+      content="Short private intake form for Lebanon relief outreach."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Noto+Sans+Arabic:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <section class="hero">
+        <p class="eyebrow">Private Outreach Intake</p>
+        <h1>Share only the basics for first review.</h1>
+        <p class="lede">
+          This page is for a small private relief process for people in Lebanon.
+          Do not upload IDs, full addresses, or private family documents here.
+        </p>
+        <div class="hero-card">
+          <p class="hero-label">What happens after you submit</p>
+          <ul>
+            <li>This website does not store your details on a server.</li>
+            <li>
+              After you submit, it creates a short intake summary for you to
+              copy.
+            </li>
+            <li>
+              Send that summary back in the same private Reddit chat or private
+              contact where you received this link.
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="panel bilingual">
+        <div>
+          <h2>English</h2>
+          <p>
+            Fill this only if you want a private follow-up. This is not a
+            funding promise. A person will review your details first.
+          </p>
+        </div>
+        <div class="arabic" lang="ar" dir="rtl">
+          <h2>العربية</h2>
+          <p>
+            املأ هذا النموذج فقط إذا كنت تريد متابعة خاصة. هذا ليس وعداً
+            بالمساعدة المالية. سيقوم شخص بمراجعة المعلومات أولاً.
+          </p>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="meta-grid">
+          <div>
+            <span class="meta-label">Referral source</span>
+            <p id="source-value">general-private-outreach</p>
+          </div>
+          <div>
+            <span class="meta-label">Privacy approach</span>
+            <p>Minimal first contact. No document upload. Manual human review.</p>
+          </div>
+        </div>
+
+        <form id="intake-form" class="intake-form" novalidate>
+          <div class="field-grid">
+            <label>
+              <span>Full name</span>
+              <input name="fullName" type="text" autocomplete="name" required />
+            </label>
+
+            <label>
+              <span>City or region in Lebanon</span>
+              <input name="cityRegion" type="text" required />
+            </label>
+
+            <label>
+              <span>Preferred contact method</span>
+              <select name="contactMethod" required>
+                <option value="">Choose one</option>
+                <option>Reddit</option>
+                <option>WhatsApp</option>
+                <option>Phone</option>
+                <option>Email</option>
+                <option>Signal</option>
+                <option>Other</option>
+              </select>
+            </label>
+
+            <label>
+              <span>Contact detail or username</span>
+              <input name="contactValue" type="text" required />
+            </label>
+
+            <label>
+              <span>Household size</span>
+              <input
+                name="householdSize"
+                type="number"
+                min="1"
+                max="25"
+                inputmode="numeric"
+                required
+              />
+            </label>
+
+            <label>
+              <span>Main need</span>
+              <select name="needCategory" required>
+                <option value="">Choose one</option>
+                <option>Food / cash support</option>
+                <option>Shelter / rent / displacement</option>
+                <option>Medical</option>
+                <option>Utilities / basic bills</option>
+                <option>Other urgent need</option>
+              </select>
+            </label>
+
+            <label class="full-width">
+              <span>What happened and what help would matter most right now?</span>
+              <textarea
+                name="needNarrative"
+                rows="6"
+                maxlength="1200"
+                required
+              ></textarea>
+            </label>
+
+            <label class="full-width">
+              <span>Anything urgent in the next 72 hours? Optional.</span>
+              <textarea
+                name="urgencyDetails"
+                rows="3"
+                maxlength="500"
+              ></textarea>
+            </label>
+          </div>
+
+          <label class="consent">
+            <input name="consent" type="checkbox" required />
+            <span>
+              I agree that these details may be reviewed privately to assess
+              whether follow-up support is possible.
+            </span>
+          </label>
+
+          <div class="actions">
+            <button type="submit">Create intake summary</button>
+            <p class="fine-print">
+              Nothing is uploaded from this page. Submission stays on your
+              device until you copy it.
+            </p>
+          </div>
+
+          <p id="form-error" class="error" role="alert" hidden></p>
+        </form>
+      </section>
+
+      <section id="result-panel" class="panel result-panel" hidden>
+        <div class="result-header">
+          <div>
+            <p class="eyebrow">Next Step</p>
+            <h2>Your intake summary is ready.</h2>
+          </div>
+          <div class="result-actions">
+            <button id="copy-button" type="button">Copy summary</button>
+            <button id="download-button" type="button">Download .txt</button>
+          </div>
+        </div>
+
+        <ol class="next-steps">
+          <li>Copy the summary below.</li>
+          <li>
+            Send it back in the same private Reddit chat or private contact
+            where you received this link.
+          </li>
+          <li>
+            Do not send ID numbers or document photos unless a human reviewer
+            asks later in private.
+          </li>
+        </ol>
+
+        <pre id="result-output"></pre>
+        <p id="copy-status" class="copy-status" aria-live="polite"></p>
+      </section>
+    </main>
+
+    <script src="./app.js"></script>
+  </body>
+</html>

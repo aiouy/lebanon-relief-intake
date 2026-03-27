@@ -1,0 +1,293 @@
+:root {
+  --bg: #f3ead6;
+  --bg-strong: #e2cf9f;
+  --panel: rgba(255, 251, 242, 0.86);
+  --panel-border: rgba(73, 54, 18, 0.16);
+  --text: #1f1a11;
+  --muted: #665947;
+  --accent: #1f5c50;
+  --accent-strong: #12453b;
+  --warn: #8b2f17;
+  --shadow: 0 20px 60px rgba(67, 48, 17, 0.14);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "IBM Plex Sans", sans-serif;
+  color: var(--text);
+  background:
+    radial-gradient(circle at top left, rgba(255, 255, 255, 0.7), transparent 34%),
+    radial-gradient(circle at bottom right, rgba(31, 92, 80, 0.18), transparent 28%),
+    linear-gradient(155deg, var(--bg), var(--bg-strong));
+}
+
+.shell {
+  width: min(980px, calc(100% - 32px));
+  margin: 0 auto;
+  padding: 48px 0 64px;
+}
+
+.hero {
+  padding: 8px 0 20px;
+}
+
+.eyebrow {
+  margin: 0 0 10px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+h1,
+h2 {
+  margin: 0;
+  line-height: 1.05;
+}
+
+h1 {
+  max-width: 11ch;
+  font-size: clamp(2.8rem, 6vw, 5.6rem);
+}
+
+h2 {
+  font-size: clamp(1.4rem, 2vw, 2rem);
+}
+
+.lede,
+.hero-card li,
+.panel p,
+.fine-print,
+.next-steps,
+.meta-grid p {
+  color: var(--muted);
+}
+
+.lede {
+  max-width: 60ch;
+  margin: 18px 0 0;
+  font-size: 1.08rem;
+  line-height: 1.6;
+}
+
+.hero-card,
+.panel {
+  backdrop-filter: blur(12px);
+  background: var(--panel);
+  border: 1px solid var(--panel-border);
+  border-radius: 26px;
+  box-shadow: var(--shadow);
+}
+
+.hero-card {
+  margin-top: 28px;
+  padding: 20px 22px;
+  max-width: 720px;
+}
+
+.hero-card ul {
+  margin: 10px 0 0;
+  padding-left: 18px;
+}
+
+.hero-label,
+.meta-label {
+  margin: 0;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--accent);
+}
+
+.panel {
+  padding: 26px;
+  margin-top: 20px;
+}
+
+.bilingual {
+  display: grid;
+  gap: 18px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.arabic {
+  font-family: "Noto Sans Arabic", sans-serif;
+}
+
+.meta-grid {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-bottom: 24px;
+}
+
+.meta-grid p {
+  margin: 8px 0 0;
+  font-size: 0.96rem;
+}
+
+.intake-form {
+  display: grid;
+  gap: 18px;
+}
+
+.field-grid {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+label {
+  display: grid;
+  gap: 8px;
+  font-weight: 600;
+}
+
+label span {
+  font-size: 0.96rem;
+}
+
+.full-width {
+  grid-column: 1 / -1;
+}
+
+input,
+select,
+textarea,
+button {
+  font: inherit;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  padding: 14px 15px;
+  border-radius: 16px;
+  border: 1px solid rgba(73, 54, 18, 0.15);
+  background: rgba(255, 255, 255, 0.85);
+  color: var(--text);
+}
+
+textarea {
+  resize: vertical;
+  min-height: 120px;
+}
+
+input:focus,
+select:focus,
+textarea:focus,
+button:focus {
+  outline: 3px solid rgba(31, 92, 80, 0.22);
+  outline-offset: 2px;
+}
+
+.consent {
+  grid-template-columns: auto 1fr;
+  align-items: start;
+  gap: 12px;
+  font-weight: 500;
+}
+
+.consent input {
+  width: 20px;
+  height: 20px;
+  margin-top: 2px;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+}
+
+button {
+  border: 0;
+  border-radius: 999px;
+  padding: 13px 22px;
+  font-weight: 700;
+  cursor: pointer;
+  color: #fffaf3;
+  background: linear-gradient(135deg, var(--accent), var(--accent-strong));
+  box-shadow: 0 14px 30px rgba(31, 92, 80, 0.24);
+}
+
+button:hover {
+  transform: translateY(-1px);
+}
+
+.fine-print,
+.copy-status {
+  margin: 0;
+  font-size: 0.94rem;
+}
+
+.error {
+  margin: 0;
+  color: var(--warn);
+  font-weight: 600;
+}
+
+.result-panel pre {
+  margin: 18px 0 0;
+  padding: 18px;
+  overflow-x: auto;
+  border-radius: 18px;
+  border: 1px solid rgba(73, 54, 18, 0.12);
+  background: rgba(34, 29, 22, 0.94);
+  color: #fef3d8;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  white-space: pre-wrap;
+  line-height: 1.5;
+}
+
+.result-header {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  align-items: start;
+}
+
+.result-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.next-steps {
+  margin: 18px 0 0;
+  padding-left: 20px;
+  line-height: 1.6;
+}
+
+@media (max-width: 760px) {
+  .shell {
+    width: min(100% - 20px, 980px);
+    padding-top: 28px;
+  }
+
+  .bilingual,
+  .meta-grid,
+  .field-grid,
+  .result-header {
+    grid-template-columns: 1fr;
+    display: grid;
+  }
+
+  .result-actions {
+    justify-content: start;
+  }
+
+  .panel,
+  .hero-card {
+    border-radius: 20px;
+  }
+}
